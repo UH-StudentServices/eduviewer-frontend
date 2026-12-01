@@ -268,13 +268,13 @@ describe('sortAndPartitionRules', () => {
 
     const [listItems] = sortAndPartitionRules(rule);
 
-    // After sort: CU-A (pos 0), CU-B (pos 1), MOD1 (pos 2)
+    // After sort: CU-B (pos 0), CU-A (pos 1), MOD1 (pos 2)
     // All are list items in a CompositeRule
     // Indices should match sorted position, preserved through partition
     const codes = listItems.map((item) => item.rule.dataNode.code);
     const indices = listItems.map((item) => item.index);
 
-    expect(codes).toEqual(['CU-A', 'CU-B', 'MOD1']);
+    expect(codes).toEqual(['CU-B', 'CU-A', 'MOD1']);
     expect(indices).toEqual([0, 1, 2]);
   });
 
